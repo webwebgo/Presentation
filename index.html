@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Presentation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #F8F6F0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    font-family: 'Lato', sans-serif;
+    color: #000;
+}
+
+.presentation {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.slide {
+    display: none;
+    position: relative;
+    min-height: 650px;
+    background: #FFF;
+    border: 1px solid #E7D8B5;
+    border-radius: 18px;
+    padding: 28px 40px 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.slide.active {
+    display: flex;
+    flex-direction: column;
+    animation: fade 0.35s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Corner Decoration */
+.slide::before,
+.slide::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 2px solid #E8DAB8;
+    border-radius: 50%;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.slide::before {
+    top: -105px;
+    left: -90px;
+}
+
+.slide::after {
+    bottom: -110px;
+    right: -90px;
+}
+
+/* Top Header */
+.slide-top {
+    display: grid;
+    grid-template-columns: 80px 1fr 180px;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0 15px;
+    border-bottom: 2px solid #E8DAB8;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.js-logo {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, #E8DAB8, #B9954D);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: #000;
+    box-shadow: 0 3px 8px rgba(185,161,109,0.2);
+}
+
+.slide-heading {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    color: #000;
+    line-height: 1.25;
+}
+
+.tagline {
+    text-align: right;
+    color: #B9A16D;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Topic Cards */
+.cards {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, minmax(190px, 1fr));
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    background: #FFFEFB;
+    border: 1px solid #D9B66E;
+    border-top: 6px solid #C69D50;
+    border-radius: 17px;
+    padding: 23px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.card-icon {
+    flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #F1DFB8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 33px;
+    font-weight: 800;
+    color: #000;
+}
+
+.card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #000;
+}
+
+/* Introduction, Conclusion and Thank You */
+.center-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 5px 20px;
+    gap: 8px;
+}
+
+.center-content h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 42px;
+    color: #B9954D;
+    margin-bottom: 5px;
+}
+
+.center-content p {
+    max-width: 780px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #000;
+}
+
+/* Small Design for Pages 1, 9 and 10 */
+.compact-slide {
+    min-height: 470px;
+    padding: 18px 40px;
+}
+
+/* Gold Wave Corners */
+.compact-slide::before,
+.compact-slide::after {
+    width: 190px;
+    height: 190px;
+    border: 3px solid #D9BD82;
+    border-radius: 45% 55% 60% 40%;
+    opacity: 0.55;
+    box-shadow:
+        0 0 0 9px rgba(217, 189, 130, 0.12),
+        0 0 0 18px rgba(217, 189, 130, 0.08);
+}
+
+.compact-slide::before {
+    top: -125px;
+    left: -115px;
+    transform: rotate(25deg);
+}
+
+.compact-slide::after {
+    bottom: -130px;
+    right: -115px;
+    transform: rotate(-25deg);
+}
+
+.compact-slide .slide-top {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+}
+
+.compact-slide .center-content {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 900px;
+    align-self: center;
+    gap: 5px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #FFFEFB, #FBF7ED);
+    border: 1px solid #D9B66E;
+    border-left: 5px solid #C69D50;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(185, 149, 77, 0.08);
+}
+
+.compact-slide .center-content h1 {
+    margin: 0 0 4px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #D9BD82;
+}
+
+.compact-slide .center-content p {
+    line-height: 1.4;
+    margin: 0;
+    padding: 4px 8px;
+    border-bottom: 1px solid #EFE4CC;
+}
+
+.compact-slide .center-content p:last-child {
+    border-bottom: none;
+}
+
+/* Navigation Buttons */
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin-top: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.nav-btn {
+    min-width: 115px;
+    padding: 11px 22px;
+    border: 2px solid #A88742;
+    border-radius: 8px;
+    background: #D9BD82;
+    color: #000;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: #C5A45F;
+    border-color: #967B47;
+    color: #000;
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.counter {
+    color: #B9A16D;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    min-width: 65px;
+    text-align: center;
+}
+
+.progress {
+    height: 4px;
+    background: #EEE7D8;
+    border-radius: 10px;
+    margin-top: 13px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 10%;
+    background: #B9A16D;
+    transition: width 0.3s;
+}
+
+/* Responsive Design */
+@media(max-width: 750px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .presentation {
+        width: 100%;
+    }
+
+    .slide {
+        min-height: 0;
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .slide-top {
+        grid-template-columns: 50px 1fr;
+        gap: 8px;
+        padding: 5px 0 12px;
+        margin-bottom: 16px;
+    }
+
+    .tagline {
+        display: none;
+    }
+
+    .slide-heading {
+        font-size: 20px;
+    }
+
+    .js-logo {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 13px;
+    }
+
+    .card {
+        padding: 16px;
+        gap: 13px;
+    }
+
+    .card-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+
+    .card h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .card p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .navigation {
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .nav-btn {
+        min-width: 85px;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .counter {
+        font-size: 13px;
+        min-width: 60px;
+    }
+
+    .progress {
+        margin-top: 10px;
+    }
+
+    .center-content h1 {
+        font-size: 32px;
+    }
+
+    .center-content p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* Mobile Pages 1, 9 and 10 */
+    .compact-slide {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .compact-slide .slide-top {
+        margin-bottom: 12px;
+    }
+
+    .compact-slide::before,
+    .compact-slide::after {
+        width: 125px;
+        height: 125px;
+    }
+
+    .compact-slide::before {
+        top: -85px;
+        left: -80px;
+    }
+
+    .compact-slide::after {
+        bottom: -85px;
+        right: -80px;
+    }
+
+    .compact-slide .center-content {
+        padding: 12px 13px;
+        gap: 5px;
+    }
+
+    .compact-slide .center-content h1 {
+        font-size: 30px;
+    }
+
+    .compact-slide .center-content p {
+        font-size: 14px;
+        line-height: 1.4;
+        padding: 4px 5px;
+    }
+}
+
+@media(max-width: 380px) {
+    .slide {
+        padding: 12px;
+    }
+
+    .slide-heading {
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .card-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 20px;
+    }
+
+    .nav-btn {
+        min-width: 75px;
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="presentation">
+
+<!-- Slide 1: Introduction -->
+<section class="slide active compact-slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">Introduction</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="center-content">
+        <h1>JavaScript</h1>
+        <p>
+            Assalam-o-Alaikum everyone! Today, I am going to present about JavaScript and its important concepts. In this presentation, we will learn about JavaScript fundamentals, DOM manipulation, asynchronous JavaScript, modern JavaScript features, AI-assisted development, TypeScript, and ReactJS. Let's get started!
+        </p>
+    </div>
+</section>
+
+<!-- Slide 2: JavaScript Fundamentals -->
+<section class="slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">JavaScript Fundamentals</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">&lt;/&gt;</div>
+            <div>
+                <h3>Variables, Data Types, and Operators</h3>
+                <p>Variables store information, data types define the kind of data, and operators perform calculations and comparisons.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚙</div>
+            <div>
+                <h3>Functions, Scope, and Control Flow</h3>
+                <p>Functions perform specific tasks, scope defines where variables can be used, and control flow decides how the code runs.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">☷</div>
+            <div>
+                <h3>Arrays and Objects</h3>
+                <p>Arrays store multiple values in a list, while objects store related information in key-value pairs.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">★</div>
+            <div>
+                <h3>Hands-on: Logic Exercises and Utility Functions</h3>
+                <p>We create small programs like calculators and even-or-odd checkers to practice JavaScript logic and functions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3: DOM Manipulation -->
+<section class="slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">DOM Manipulation and Events</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">&lt;/&gt;</div>
+            <div>
+                <h3>DOM Manipulation</h3>
+                <p>DOM allows JavaScript to access and change HTML elements, text, images, and styles.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚙</div>
+            <div>
+                <h3>Event Handling</h3>
+                <p>Events are user actions like clicking a button, typing, or submitting a form. Event listeners detect these actions.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✦</div>
+            <div>
+                <h3>Interactive UI</h3>
+                <p>JavaScript makes websites interactive by responding to user actions.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✓</div>
+            <div>
+                <h3>Hands-on: To-Do List App</h3>
+                <p>A To-Do List allows users to add, delete, and manage their daily tasks using JavaScript.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4: Asynchronous JavaScript -->
+<section class="slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">Asynchronous JavaScript</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">↻</div>
+            <div>
+                <h3>Callbacks, Promises, and Async/Await</h3>
+                <p>These are used to handle tasks that take time, such as loading data. They help JavaScript manage asynchronous operations.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⇄</div>
+            <div>
+                <h3>Fetch API</h3>
+                <p>Fetch API is used to get data from servers or public APIs.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">!</div>
+            <div>
+                <h3>Error Handling</h3>
+                <p>Error handling helps us find and manage problems in asynchronous code using try, catch, and .catch().</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⌕</div>
+            <div>
+                <h3>Hands-on: Fetching Data from a Public API</h3>
+                <p>We build an app that gets data from a public API and displays it on a webpage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5: Modern JavaScript -->
+<section class="slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">Modern JavaScript and Tooling</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">✧</div>
+            <div>
+                <h3>Modern JavaScript Features</h3>
+                <p>ES6 introduced modern features like arrow functions, destructuring, and spread/rest operators. These make code shorter and easier to write.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">▣</div>
+            <div>
+                <h3>Modules and Project Structure</h3>
+                <p>Modules allow us to divide code into separate files and reuse it in different parts of a project.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">N</div>
+            <div>
+                <h3>NPM and Package Management</h3>
+                <p>NPM helps us install and manage ready-made JavaScript packages and libraries.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✎</div>
+            <div>
+                <h3>Hands-on: Refactoring a Project</h3>
+                <p>We update an old JavaScript project using modern ES6+ features to make the code cleaner and easier to manage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 6: AI-Assisted Development -->
+<section class="slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">AI-Assisted Development</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">✦</div>
+            <div>
+                <h3>AI Coding Assistants</h3>
+                <p>Tools like ChatGPT and GitHub Copilot help developers write, explain, and fix JavaScript code.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">?</div>
+            <div>
+                <h3>Prompting Strategies</h3>
+                <p>Clear and detailed instructions help AI generate better code and useful answers.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✓</div>
+            <div>
+                <h3>Code Review and Validation</h3>
+                <p>We should check AI-generated code, test it, and make sure it works correctly.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⌘</div>
+            <div>
+                <h3>Hands-on: AI-Assisted App</h3>
+                <p>We use AI tools to build a small application faster and learn how to improve our code.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 7: TypeScript -->
+<section class="slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">Introduction to TypeScript</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">TS</div>
+            <div>
+                <h3>TypeScript</h3>
+                <p>TypeScript is an improved version of JavaScript that helps find errors early by using types.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">◇</div>
+            <div>
+                <h3>Types, Interfaces, and Type Inference</h3>
+                <p>Types define what kind of data we use. Interfaces describe the structure of objects, while type inference allows TypeScript to understand types automatically.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⇄</div>
+            <div>
+                <h3>Migrating JavaScript to TypeScript</h3>
+                <p>It means converting JavaScript code into TypeScript by adding types and fixing errors.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✓</div>
+            <div>
+                <h3>Hands-on: JavaScript to TypeScript</h3>
+                <p>We convert an existing JavaScript project into TypeScript to make the code safer and easier to manage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 8: ReactJS -->
+<section class="slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">Introduction to ReactJS</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">R</div>
+            <div>
+                <h3>React Fundamentals</h3>
+                <p>React is a JavaScript library used to build interactive user interfaces. It uses components and JSX to create webpages.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">↗</div>
+            <div>
+                <h3>Props and Component Composition</h3>
+                <p>Props are used to pass data from one component to another. Component composition means combining smaller components to build a complete UI.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">☷</div>
+            <div>
+                <h3>Rendering Lists and Conditional UI</h3>
+                <p>React can display lists of data and show or hide elements based on conditions.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">▣</div>
+            <div>
+                <h3>Hands-on: Product/Profile Display App</h3>
+                <p>We build an app using reusable components to display product or user information.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 9: Conclusion -->
+<section class="slide compact-slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">JavaScript</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="center-content">
+        <h1>Conclusion</h1>
+
+        <p>In this presentation, we learned about JavaScript and its important concepts.</p>
+
+        <p>We explored how JavaScript makes websites interactive, how modern tools help developers, and how TypeScript and ReactJS are used in web development.</p>
+
+        <p>JavaScript is an important language for building modern websites and web applications.</p>
+    </div>
+</section>
+
+<!-- Slide 10: Thank You -->
+<section class="slide compact-slide">
+    <div class="slide-top">
+        <div class="js-logo">JS</div>
+        <h2 class="slide-heading">JavaScript</h2>
+        <div class="tagline">Learn • Build • Create</div>
+    </div>
+
+    <div class="center-content">
+        <h1>Thank You!</h1>
+
+        <p>Thank you for your attention!</p>
+        <p>Thank you everyone for listening to my presentation.</p>
+        <p>I hope you learned something useful.</p>
+        <p>Have a great day!</p>
+    </div>
+</section>
+
+<!-- Navigation Buttons -->
+<div class="navigation">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+        ← Back
+    </button>
+
+    <div class="counter" id="counter">01 / 10</div>
+
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+        Next →
+    </button>
+</div>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+const counter = document.getElementById("counter");
+const progressBar = document.getElementById("progressBar");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let currentSlide = 0;
+
+function showSlide(index) {
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
+
+    counter.textContent =
+        `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+
+    progressBar.style.width =
+        `${((index + 1) / slides.length) * 100}%`;
+
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === slides.length - 1;
+}
+
+function changeSlide(direction) {
+    currentSlide += direction;
+
+    if (currentSlide < 0) {
+        currentSlide = 0;
+    }
+
+    if (currentSlide >= slides.length) {
+        currentSlide = slides.length - 1;
+    }
+
+    showSlide(currentSlide);
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight") {
+        changeSlide(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        changeSlide(-1);
+    }
+
+    if (event.key === "Home") {
+        currentSlide = 0;
+        showSlide(currentSlide);
+    }
+
+    if (event.key === "End") {
+        currentSlide = slides.length - 1;
+        showSlide(currentSlide);
+    }
+});
+
+showSlide(currentSlide);
+</script>
+
+</body>
+</html>
